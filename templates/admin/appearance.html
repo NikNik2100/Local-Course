@@ -1,0 +1,43 @@
+{% extends "admin/base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-3">
+        <div class="list-group">
+            <a href="{{ url_for('admin_topics') }}" class="list-group-item list-group-item-action">Темы</a>
+            <a href="{{ url_for('admin_accounts') }}" class="list-group-item list-group-item-action">Аккаунты</a>
+            <a href="{{ url_for('admin_appearance') }}" class="list-group-item list-group-item-action active">Внешний вид</a>
+        </div>
+    </div>
+    <div class="col-md-9">
+        <div class="card">
+            <div class="card-header">
+                <h5>Настройки внешнего вида</h5>
+            </div>
+            <div class="card-body">
+                <form method="POST">
+                    <div class="mb-3">
+                        <label for="title" class="form-label">Заголовок платформы</label>
+                        <input type="text" class="form-control" id="title" name="title" 
+                               value="{{ appearance.title }}" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="primary_color" class="form-label">Основной цвет</label>
+                        <input type="color" class="form-control" id="primary_color" name="primary_color" 
+                               value="{{ appearance.primary_color }}" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="secondary_color" class="form-label">Вторичный цвет</label>
+                        <input type="color" class="form-control" id="secondary_color" name="secondary_color" 
+                               value="{{ appearance.secondary_color }}" required>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">Сохранить изменения</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

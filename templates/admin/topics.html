@@ -1,0 +1,66 @@
+{% extends "admin/base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-3">
+        <div class="list-group">
+            <a href="{{ url_for('admin_topics') }}" class="list-group-item list-group-item-action active">Темы</a>
+            <a href="{{ url_for('admin_accounts') }}" class="list-group-item list-group-item-action">Аккаунты</a>
+            <a href="{{ url_for('admin_appearance') }}" class="list-group-item list-group-item-action">Внешний вид</a>
+        </div>
+    </div>
+    <div class="col-md-9">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5>Управление темами</h5>
+                <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#createTopicModal">
+                    Добавить тему
+                </button>
+            </div>
+            <div class="card-body">
+                <ul class="list-group">
+                    {% for topic in topics %}
+                        {% include 'admin/topic_item.html' %}
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Модальное окно создания темы -->
+<div class="modal fade" id="createTopicModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Создать тему</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form method="POST" action="{{ url_for('admin_topic_create') }}">
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label for="title" class="form-label">Название темы</label>
+                        <input type="text" class="form-control" id="title" name="title" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="parent_id" class="form-label">Родительская тема (необязательно)</label>
+                        <select class="form-select" id="parent_id" name="parent_id">
+                            <option value="">-- Без родительской темы --</option>
+                            {% for topic in topics %}
+                                <option value="{{ topic.id }}">{{ topic.title }}</option>
+                                {% for child in topic.children %}
+                                    <option value="{{ child.id }}">-- {{ child.title }}</option>
+                                {% endfor %}
+                            {% endfor %}
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Отмена</button>
+                    <button type="submit" class="btn btn-primary">Создать</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

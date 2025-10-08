@@ -1,0 +1,21 @@
+<li class="list-group-item">
+    <div class="d-flex justify-content-between align-items-center">
+        <a href="{{ url_for('topic', topic_id=topic.id) }}" class="text-decoration-none">
+            {{ topic.title }}
+        </a>
+        {% if topic.children %}
+            <button class="btn btn-sm btn-outline-primary" onclick="toggleSubtopic(this)">
+                +
+            </button>
+        {% endif %}
+    </div>
+    {% if topic.children %}
+        <ul class="list-group mt-2" style="display: none;">
+            {% for child in topic.children %}
+                {% with topic=child %}
+                    {% include 'topic_item.html' %}
+                {% endwith %}
+            {% endfor %}
+        </ul>
+    {% endif %}
+</li>

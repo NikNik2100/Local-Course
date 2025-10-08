@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-3">
+        <div class="list-group">
+            <a href="{{ url_for('admin_topics') }}" class="list-group-item list-group-item-action">Темы</a>
+            <a href="{{ url_for('admin_accounts') }}" class="list-group-item list-group-item-action">Аккаунты</a>
+            <a href="{{ url_for('admin_appearance') }}" class="list-group-item list-group-item-action">Внешний вид</a>
+        </div>
+    </div>
+    <div class="col-md-9">
+        <div class="card">
+            <div class="card-header">
+                <h5>Админ-панель</h5>
+            </div>
+            <div class="card-body">
+                <p>Добро пожаловать в админ-панель. Используйте меню слева для навигации.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
